@@ -1,0 +1,26 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24.11.0
+      - run: npm ci
+      - run: npm run format:check
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - run: python3 -m venv "$RUNNER_TEMP/venv" && "$RUNNER_TEMP/venv/bin/pip" install -r plugins/reference-craft/skills/reference-measure/scripts/requirements.txt
+      - run: npm test
+        env:
+          REFERENCE_MEASURE_PYTHON: ${{ runner.temp }}/venv/bin/python
+          REFERENCE_MEASURE_REQUIRE_DEPS: '1'

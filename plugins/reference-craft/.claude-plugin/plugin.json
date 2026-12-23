@@ -1,0 +1,9 @@
+{
+  "name": "reference-craft",
+  "description": "Measures screenshots and screen recordings of an existing interface, including sound timing, into tagged, reproducible numbers while spending few image tokens.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Jason Featheringham"
+  },
+  "license": "MIT"
+}

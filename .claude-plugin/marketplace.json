@@ -1,0 +1,27 @@
+{
+  "name": "agent-skill-library",
+  "description": "Agent skills for coding standards and UI measurement, built on the Agent Skills spec",
+  "owner": {
+    "name": "Jason Featheringham"
+  },
+  "plugins": [
+    {
+      "name": "standards",
+      "description": "Mines a repo's review history into coding standards that agents follow while they write code, and prunes the rules agents already follow.",
+      "version": "0.1.0",
+      "source": "./plugins/standards",
+      "skills": [
+        "./skills/standards"
+      ]
+    },
+    {
+      "name": "reference-craft",
+      "description": "Measures screenshots and screen recordings of an existing interface, including sound timing, into tagged, reproducible numbers while spending few image tokens.",
+      "version": "0.1.0",
+      "source": "./plugins/reference-craft",
+      "skills": [
+        "./skills/reference-measure"
+      ]
+    }
+  ]
+}
